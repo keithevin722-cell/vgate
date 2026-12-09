@@ -1,0 +1,34 @@
+# V-Gate Magnet Wheel
+
+3D-printed V-gate rotor for 1/4" (6.35 mm) cube magnets, plus a frame with 3 adjustable stator posts, kick-coil bobbins and Hall sensor slots, so it can run as a pulse motor.
+
+![assembly](assembly.png)
+
+## Files
+
+| File | What |
+|---|---|
+| `magnet_v_wheel.scad` | Rotor: one V wrapped around the rim (apex + 2 helical arms, 53 magnets by default) |
+| `frame.scad` | Base, stator post, coil bobbin, assembly view (`part = "base" / "post" / "bobbin" / "assembly"`) |
+| `stl/` | Ready-to-print STLs at default settings |
+
+## Print list
+
+- 1× `magnet_v_wheel.stl` — flat, no supports
+- 1× `base.stl` — flat
+- 3× `post.stl` — print on its back (face up) for clean pockets
+- 3× `bobbin.stl`
+
+## Hardware
+
+- 53× 1/4" cube magnets (rotor) + 3 (stators)
+- 2× 608 bearings, 8 mm rod ~90 mm, 1 washer (spacer under wheel hub)
+- 6× M3 screws (self-tap into base, or 4.2 mm holes for heat inserts)
+- 3× M6 bolt / 6 mm steel rod ~14 mm as coil cores, magnet wire (~28–30 AWG)
+- 3× Hall sensors (TO-92, e.g. A3144), logic-level MOSFET + flyback diode per coil
+
+## Notes
+
+- Air gap: slots allow ±6 mm around the 3 mm default; start wide and close in.
+- `post_offset` / `post_spread` rotate the posts off 120° to stagger the sticky points (less cogging).
+- Magnets alone won't keep it turning — each stator has a sticky point at the gap. The coils are timed by the Hall sensors to kick the rotor past it.
