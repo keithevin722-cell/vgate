@@ -11,6 +11,8 @@
 | `magnet_v_wheel.scad` | Rotor: one V wrapped around the rim (apex + 2 helical arms, 53 magnets by default) |
 | `frame.scad` | Base, stator post, coil bobbin, assembly view (`part = "base" / "post" / "bobbin" / "assembly"`) |
 | `stl/` | Ready-to-print STLs at default settings |
+| `firmware/vgate_driver/` | Arduino sketch: 3 Hall sensors → 3 timed coil pulses, tuning pots, RPM on Serial |
+| `docs/driver.md` | Wiring, coil winding and tuning guide |
 
 ## Print list
 
