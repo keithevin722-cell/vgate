@@ -21,7 +21,7 @@ edge_wall   = 2.5;   // solid lip beyond outermost pockets
 rim_backing = 3;
 web         = 5;
 bore        = 8.1;   // 8 mm shaft (frame uses 608 bearings + 8 mm rod)
-hub_d       = 16;
+hub_d       = 24;
 use_608     = false; // 608 bearing seats both sides
 lighten     = 6;
 
@@ -81,7 +81,8 @@ difference() {
         translate([0,0,W/2-7]) cylinder(d=22.15, h=8);
     if (lighten > 0) {
         hub_r = (use_608 ? 28 : hub_d)/2;
-        hole_d = (rim_in - hub_r) * 0.7;
+        mid_r  = (rim_in + hub_r)/2;
+        hole_d = min((rim_in - hub_r) * 0.6, 2*PI*mid_r/lighten * 0.6);  // keep solid spokes
         for (i=[0:lighten-1]) rotate([0,0,i*360/lighten + 180/lighten])
             translate([(rim_in + hub_r)/2,0,0]) cylinder(d=hole_d, h=web+2, center=true);
     }
