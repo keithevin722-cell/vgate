@@ -6,7 +6,7 @@
 part = "assembly";
 
 /* [Must match magnet_v_wheel.scad] */
-wheel_d     = 90;
+wheel_d     = 152.4; // 6"
 wheel_w     = 40;
 wheel_hub_h = 24;     // wheel hub boss height (0.6 * width)
 edge_wall   = 2.5;
@@ -15,7 +15,7 @@ clr         = 0.20;
 
 /* [Frame] */
 air_gap     = 3;      // nominal gap stator face -> wheel rim (slot gives +/-6)
-base_r      = 96;
+hub_pad     = 30;     // center pad radius
 base_t      = 6;
 hub_h       = 30;     // bearing tower height
 bearing_od  = 22.15;
@@ -28,9 +28,9 @@ post_spread = [0, 0, 0]; // per-post angle tweak (deg)
 /* [Post] */
 post_depth  = 26;     // radial
 post_width  = 56;     // tangential
-foot_len    = 22;     // foot behind upright (screws live here)
+foot_len    = 16;     // foot behind upright (screws live here)
 foot_t      = 6;
-slot_len    = 12;     // radial adjustment travel
+slot_len    = 8;      // radial adjustment travel
 screw_d     = 3.4;    // M3 clearance
 pilot_d     = 2.6;    // M3 self-tap into base (or 4.2 for heat insert)
 
@@ -57,7 +57,13 @@ echo(str("Rim center height = ", wheel_zc, " mm, post height = ", post_h, " mm")
 module base() {
     difference() {
         union() {
-            cylinder(r=base_r, h=base_t);
+            // spider base: hub disc + one arm per post (fits the print bed better than a full disc)
+            cylinder(r=hub_pad, h=base_t);
+            for (i=[0:num_posts-1]) rotate([0,0,post_angle(i)]) hull() {
+                cylinder(r=hub_pad*0.6, h=base_t);
+                translate([face_r - 4, -post_width/2 - 3, 0])
+                    cube([post_depth + foot_len + 3, post_width + 6, base_t]);
+            }
             cylinder(d=bearing_od + 8, h=base_t + hub_h);
         }
         // bearing seats top & bottom, shaft through
@@ -68,9 +74,9 @@ module base() {
         for (i=[0:num_posts-1]) rotate([0,0,post_angle(i)])
             for (t=[-1,1]) translate([face_r + post_depth + foot_len/2, t*post_width*0.3, 0])
                 cylinder(d=pilot_d, h=base_t*3, center=true);
-        // weight-saving windows
-        for (i=[0:num_posts-1]) rotate([0,0,post_angle(i) + 180/num_posts])
-            translate([(base_r + 20)/2, 0, -1]) cylinder(d=34, h=base_t + 2);
+        // weight-saving windows in each arm
+        for (i=[0:num_posts-1]) rotate([0,0,post_angle(i)])
+            hull() for (x=[hub_pad + 12, face_r - 16]) translate([x,0,-1]) cylinder(d=22, h=base_t + 2);
     }
 }
 
@@ -124,7 +130,7 @@ module placed_posts() {
         translate([face_r, 0, base_t]) post();
 }
 
-if (part == "base") base();
+if (part == "base") rotate([0,0,15]) base();   // rotated to fit a 235 mm bed (231 x 231)
 else if (part == "post") post();
 else if (part == "bobbin") bobbin();
 else {

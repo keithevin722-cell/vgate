@@ -8,7 +8,7 @@
 
 | File | What |
 |---|---|
-| `magnet_v_wheel.scad` | Rotor: one V wrapped around the rim (apex + 2 helical arms, 53 magnets by default) |
+| `magnet_v_wheel.scad` | Rotor: one V wrapped around the rim (apex + 2 helical arms, 6" / 152.4 mm, 91 magnets by default at 10 mm pitch) |
 | `frame.scad` | Base, stator post, coil bobbin, assembly view (`part = "base" / "post" / "bobbin" / "assembly"`) |
 | `stl/` | Ready-to-print STLs at default settings |
 | `firmware/vgate_driver/` | Arduino sketch: 3 Hall sensors → 3 timed coil pulses, tuning pots, RPM on Serial |
@@ -17,20 +17,20 @@
 ## Print list
 
 - 1× `magnet_v_wheel.stl` — flat, no supports
-- 1× `base.stl` — flat
+- 1× `base.stl` — flat; 231 × 231 mm, pre-rotated to fit a 235 mm bed
 - 3× `post.stl` — print on its back (face up) for clean pockets
 - 3× `bobbin.stl`
 
 ## Hardware
 
-- 53× 1/4" cube magnets (rotor) + 3 (stators)
-- 2× 608 bearings, 8 mm rod ~90 mm, 1 washer (spacer under wheel hub)
+- 91× 1/4" cube magnets (rotor; raise `pitch` to use fewer) + 3 (stators)
+- 2× 608 bearings, 8 mm rod ~100 mm, 1 washer (spacer under wheel hub)
 - 6× M3 screws (self-tap into base, or 4.2 mm holes for heat inserts)
 - 3× M6 bolt / 6 mm steel rod ~14 mm as coil cores, magnet wire (~28–30 AWG)
 - 3× Hall sensors (TO-92, e.g. A3144), logic-level MOSFET + flyback diode per coil
 
 ## Notes
 
-- Air gap: slots allow ±6 mm around the 3 mm default; start wide and close in.
+- Air gap: slots allow ±4 mm around the 3 mm default; start wide and close in.
 - `post_offset` / `post_spread` rotate the posts off 120° to stagger the sticky points (less cogging).
 - Magnets alone won't keep it turning — each stator has a sticky point at the gap. The coils are timed by the Hall sensors to kick the rotor past it.

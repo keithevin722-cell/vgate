@@ -15,7 +15,7 @@ apex_mag    = true;  // single magnet at the point of the V
 apex_gap    = 1.2;   // wall between the two arms at the start
 
 /* [Wheel] */
-diameter    = 90;
+diameter    = 152.4; // 6"
 width       = 40;    // axial width of wheel
 edge_wall   = 2.5;   // solid lip beyond outermost pockets
 rim_backing = 3;
