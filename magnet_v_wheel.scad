@@ -16,7 +16,7 @@ apex_gap    = 1.2;   // wall between the two arms at the start
 
 /* [Wheel] */
 diameter    = 152.4; // 6"
-width       = 40;    // axial width of wheel
+width       = 60;    // axial width of wheel (wider = wider V)
 edge_wall   = 2.5;   // solid lip beyond outermost pockets
 rim_backing = 3;
 web         = 5;

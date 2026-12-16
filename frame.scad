@@ -7,8 +7,8 @@ part = "assembly";
 
 /* [Must match magnet_v_wheel.scad] */
 wheel_d     = 152.4; // 6"
-wheel_w     = 40;
-wheel_hub_h = 24;     // wheel hub boss height (0.6 * width)
+wheel_w     = 60;
+wheel_hub_h = 36;     // wheel hub boss height (0.6 * width)
 edge_wall   = 2.5;
 mag         = 6.35;
 clr         = 0.20;

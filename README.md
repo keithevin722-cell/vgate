@@ -24,7 +24,7 @@
 ## Hardware
 
 - 91× 1/4" cube magnets (rotor; raise `pitch` to use fewer) + 3 (stators)
-- 2× 608 bearings, 8 mm rod ~100 mm, 1 washer (spacer under wheel hub)
+- 2× 608 bearings, 8 mm rod ~120 mm, 1 washer (spacer under wheel hub)
 - 6× M3 screws (self-tap into base, or 4.2 mm holes for heat inserts)
 - 3× M6 bolt / 6 mm steel rod ~14 mm as coil cores, magnet wire (~28–30 AWG)
 - 3× Hall sensors (TO-92, e.g. A3144), logic-level MOSFET + flyback diode per coil
