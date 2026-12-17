@@ -14,7 +14,8 @@ mag         = 6.35;
 clr         = 0.20;
 
 /* [Frame] */
-air_gap     = 3;      // nominal gap stator face -> wheel rim (slot gives +/-6)
+air_gap     = 2;      // nominal gap stator face -> sleeve surface (slot gives +/-4)
+sleeve_t    = 1.15;   // sleeve wall + clearance (match magnet_v_wheel.scad)
 hub_pad     = 30;     // center pad radius
 base_t      = 6;
 hub_h       = 30;     // bearing tower height
@@ -49,7 +50,7 @@ wheel_z0 = base_t + hub_h + washer + wheel_hub_h/2 - wheel_w/2; // rim bottom
 wheel_zc = wheel_z0 + wheel_w/2;                                  // rim center
 z_edge   = wheel_w/2 - edge_wall - p/2;                           // V arm end height
 post_h   = wheel_z0 + wheel_w + 3;
-face_r   = R + air_gap;
+face_r   = R + sleeve_t + air_gap;
 
 echo(str("Rim center height = ", wheel_zc, " mm, post height = ", post_h, " mm"));
 
@@ -139,4 +140,5 @@ else {
     color("Silver") translate([0,0,-2]) cylinder(d=8, h=wheel_z0 + wheel_w + 6);
     color("LightGray", 0.85) translate([0,0,wheel_zc])
         import("stl/magnet_v_wheel.stl");
+    color("White", 0.35) translate([0,0,wheel_zc - wheel_w/2 + 1.5]) import("stl/sleeve.stl");
 }

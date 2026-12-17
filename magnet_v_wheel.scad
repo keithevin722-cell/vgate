@@ -25,7 +25,14 @@ hub_d       = 24;
 use_608     = false; // 608 bearing seats both sides
 lighten     = 6;
 
-$fn = 120;
+/* [Retaining sleeve] */
+part        = "wheel"; // "wheel" | "sleeve" | "test_ring"
+sleeve_t    = 1.0;   // sleeve wall (2 perimeters @ 0.4 nozzle; PETG recommended)
+sleeve_clr  = 0.15;  // radial clearance sleeve -> rim (0.1 tight, 0.25 loose)
+flange_h    = 1.5;   // stop lip at bottom of rim the sleeve seats on
+chamfer     = 0.8;   // lead-in on top edge of rim
+
+$fn = 240;
 
 R  = diameter/2;
 p  = mag + 2*clr;
@@ -69,10 +76,13 @@ module body() {
         translate([0,0,-1]) cylinder(r=rim_in, h=W+2);
     }
     translate([0,0,-web/2]) cylinder(r=rim_in+0.5, h=web);
+    // sleeve stop lip, flush with the sleeve's outside
+    translate([0,0,-W/2]) cylinder(r=R + sleeve_clr + sleeve_t, h=flange_h);
     hub_h = use_608 ? W : max(W*0.6, 10);
     translate([0,0,-hub_h/2]) cylinder(d = use_608 ? 28 : hub_d, h=hub_h);
 }
 
+module wheel() {
 difference() {
     body();
     v_track();
@@ -86,4 +96,22 @@ difference() {
         for (i=[0:lighten-1]) rotate([0,0,i*360/lighten + 180/lighten])
             translate([(rim_in + hub_r)/2,0,0]) cylinder(d=hole_d, h=web+2, center=true);
     }
+    // lead-in chamfer on top outer edge so the sleeve slides on
+    translate([0,0,W/2]) rotate_extrude()
+        polygon([[R - chamfer, 0.01], [R + 1, 0.01], [R + 1, -chamfer - 1], [R, -chamfer]]);
 }
+}
+
+module sleeve(h) {
+    ri = R + sleeve_clr;
+    difference() {
+        cylinder(r = ri + sleeve_t, h = h);
+        translate([0,0,-0.01]) cylinder(r = ri, h = h + 0.02);
+        // inner lead-in at the bottom (slides on first)
+        translate([0,0,-0.01]) cylinder(r1 = ri + 0.5, r2 = ri, h = 0.6);
+    }
+}
+
+if (part == "sleeve") sleeve(W - flange_h - 0.2);
+else if (part == "test_ring") sleeve(8);
+else wheel();

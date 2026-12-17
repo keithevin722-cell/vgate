@@ -17,6 +17,8 @@
 ## Print list
 
 - 1× `magnet_v_wheel.stl` — flat, no supports
+- 1× `test_ring.stl` — print first, check the sleeve fit on the rim
+- 1× `sleeve.stl` — upright, PETG, 2 perimeters (~1 mm wall), no top/bottom
 - 1× `base.stl` — flat; 231 × 231 mm, pre-rotated to fit a 235 mm bed
 - 3× `post.stl` — print on its back (face up) for clean pockets
 - 3× `bobbin.stl`
@@ -34,3 +36,5 @@
 - Air gap: slots allow ±4 mm around the 3 mm default; start wide and close in.
 - `post_offset` / `post_spread` rotate the posts off 120° to stagger the sticky points (less cogging).
 - Magnets alone won't keep it turning — each stator has a sticky point at the gap. The coils are timed by the Hall sensors to kick the rotor past it.
+- Magnet retention: drop magnets into the pockets (no glue needed), then slide `sleeve.stl` down over the chamfered top edge until it seats on the bottom lip. Fit is set by `sleeve_clr` in `magnet_v_wheel.scad` — tune it with `test_ring.stl`. A few dots of CA on the top edge stop it creeping.
+- The sleeve adds ~1.15 mm between magnets and stators; `air_gap` in `frame.scad` is measured from the sleeve surface.
