@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Gate — Build Log</title>
+<style>
+  :root{
+    --bg:#0f1216; --panel:#171b21; --line:#262c35; --ink:#e6e9ee; --dim:#8b95a3;
+    --amber:#f2a33a; --blue:#4f8fd6; --green:#5cc489; --red:#e06c6c;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--amber);text-decoration:none} a:hover{text-decoration:underline}
+  header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+  h1{margin:0;font-size:28px;letter-spacing:.5px}
+  h1 span{color:var(--amber)}
+  .sub{color:var(--dim);margin-top:4px}
+  main{max-width:1100px;margin:auto;padding:0 20px 60px}
+  section{margin-top:28px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--dim);margin:0 0 12px;font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat b{display:block;font:600 22px var(--mono);color:var(--ink)}
+  .stat small{color:var(--dim)}
+  .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .card img{display:block;width:100%;background:#f8f8f8}
+  #viewer{position:relative;height:420px;background:radial-gradient(circle at 50% 40%,#1f252e,#12151a)}
+  #viewer canvas{display:block}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
+  .tabs button{background:#1e242c;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+  .tabs button.on{background:var(--amber);color:#111;border-color:var(--amber)}
+  #vmsg{position:absolute;inset:auto 0 12px 0;text-align:center;color:var(--dim);font-size:13px}
+  .dl{margin-left:auto;font-size:13px;align-self:center}
+
+  /* timeline */
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .ev{position:relative;margin-bottom:18px}
+  .ev:before{content:"";position:absolute;left:-23px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--amber)}
+  .ev.latest:before{background:var(--amber)}
+  .ev .card{padding:14px 16px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;color:var(--dim);font-size:13px}
+  .meta code{font-family:var(--mono);color:var(--blue)}
+  .title{font-weight:600;font-size:16px;margin:2px 0 6px}
+  .body{color:var(--dim);white-space:pre-wrap;font-size:14px;margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chip{font:12px var(--mono);background:#1e242c;border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+  .chip .old{color:var(--red);text-decoration:line-through;opacity:.8}
+  .chip .new{color:var(--green)}
+  .chip.file{color:var(--dim)}
+  .chip.add{border-color:#2f5d43;color:var(--green)}
+  .cmp{position:relative;margin-top:10px;border-radius:8px;overflow:hidden;user-select:none;background:#f8f8f8;max-width:640px}
+  .cmp img{display:block;width:100%}
+  .cmp .after{position:absolute;inset:0;overflow:hidden;width:50%;border-right:2px solid var(--amber)}
+  .cmp .after img{width:auto;height:100%;max-width:none}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .cmp .lbl{position:absolute;top:8px;font:11px var(--mono);background:#000a;color:#fff;padding:2px 6px;border-radius:4px}
+  .muted{color:var(--dim);font-size:13px}
+  footer{color:var(--dim);font-size:12px;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>V-Gate</span> build log</h1>
+  <div class="sub">3D-printed V-gate magnet wheel &amp; pulse-motor frame · updates automatically with every commit to
+    <a id="repolink" href="https://github.com/keithevin722-cell/vgate">keithevin722-cell/vgate</a></div>
+</header>
+
+<main>
+  <section>
+    <h2>Current design</h2>
+    <div class="stats" id="stats"><div class="stat"><b>…</b><small>loading</small></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <div id="viewer"><div id="vmsg">Loading model…</div></div>
+      <div class="tabs" id="parts"></div>
+    </div>
+    <div class="card"><img id="asm" src="assembly.png" alt="Assembly render"></div>
+  </section>
+
+  <section>
+    <h2>Change history</h2>
+    <div class="tl" id="tl"><div class="muted">Loading commits from GitHub…</div></div>
+  </section>
+</main>
+<footer>Served from the repo with GitHub Pages · history from the GitHub API</footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const OWNER = "keithevin722-cell", REPO = "vgate", BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const RAW = (ref, path) => `https://raw.githubusercontent.com/${OWNER}/${REPO}/${ref}/${path}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- current stats, parsed from the .scad sources ---------- */
+function params(src){
+  const out = {};
+  for (const m of src.matchAll(/^\s*([A-Za-z_]\w*)\s*=\s*([^;]+);/gm)) out[m[1]] = m[2].trim();
+  return out;
+}
+async function loadStats(){
+  try{
+    const [w, f] = await Promise.all([fetch("magnet_v_wheel.scad").then(r=>r.text()), fetch("frame.scad").then(r=>r.text())]);
+    const p = params(w), q = params(f);
+    const n = x => parseFloat(x);
+    const R = n(p.diameter)/2;
+    const nArm = Math.floor(2*Math.PI*R*n(p.wrap_deg)/360 / n(p.pitch));
+    const apex = (p.apex_mag||"true") === "true";
+    const total = 2*(apex ? nArm : nArm+1) + (apex?1:0);
+    const items = [
+      [`${n(p.diameter)} mm`, `wheel Ø (${(n(p.diameter)/25.4).toFixed(1)}″)`],
+      [`${n(p.width)} mm`, "wheel width"],
+      [total, "rotor magnets"],
+      [`${n(p.pitch)} mm`, "magnet pitch"],
+      [`${n(p.wrap_deg)}°`, "V wrap"],
+      [q.num_posts ?? "3", "stator posts"],
+      [`${n(q.air_gap)} mm`, "air gap"],
+      [`${n(p.sleeve_t ?? 0)} mm`, "sleeve wall"],
+    ];
+    document.getElementById("stats").innerHTML = items.map(([b,s]) => `<div class="stat"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
+  }catch(e){
+    document.getElementById("stats").innerHTML = `<div class="muted">Couldn't read the .scad files.</div>`;
+  }
+}
+
+/* ---------- 3D viewer ---------- */
+const PARTS = [
+  ["Wheel", "stl/magnet_v_wheel.stl", 0xd9dde3],
+  ["Sleeve", "stl/sleeve.stl", 0x9fd0ff],
+  ["Base", "stl/base.stl", 0x4f8fd6],
+  ["Post", "stl/post.stl", 0xf2a33a],
+  ["Bobbin", "stl/bobbin.stl", 0xf2a33a],
+  ["Test ring", "stl/test_ring.stl", 0x9fd0ff],
+];
+const el = document.getElementById("viewer"), msg = document.getElementById("vmsg");
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+el.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, 1, 1, 5000);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1,1.5,1); scene.add(sun);
+let mesh = null;
+function size(){ const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w,h); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+addEventListener("resize", size); size();
+(function loop(){ requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+
+const loader = new STLLoader();
+function show(i){
+  const [name, path, color] = PARTS[i];
+  document.querySelectorAll("#parts button").forEach((b,j)=>b.classList.toggle("on", i===j));
+  document.getElementById("dl").href = path; document.getElementById("dl").textContent = `Download ${name}.stl`;
+  msg.textContent = `Loading ${name}…`; msg.style.display = "";
+  loader.load(path, geo => {
+    if (mesh){ scene.remove(mesh); mesh.geometry.dispose(); }
+    geo.computeVertexNormals(); geo.center(); geo.rotateX(-Math.PI/2);
+    mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color, metalness:.1, roughness:.55}));
+    scene.add(mesh);
+    geo.computeBoundingSphere();
+    const r = geo.boundingSphere.radius;
+    cam.position.set(r*1.6, r*1.3, r*1.9); ctl.target.set(0,0,0); ctl.update();
+    msg.style.display = "none";
+  }, undefined, () => { msg.textContent = `Couldn't load ${path}`; });
+}
+document.getElementById("parts").innerHTML =
+  PARTS.map(([n],i)=>`<button data-i="${i}">${n}</button>`).join("") + `<a class="dl" id="dl" href="#">Download</a>`;
+document.getElementById("parts").addEventListener("click", e => { if (e.target.dataset.i) show(+e.target.dataset.i); });
+show(0);
+
+/* ---------- change history ---------- */
+function paramChanges(files){
+  const out = [];
+  for (const f of files){
+    if (!f.filename.endsWith(".scad") || !f.patch || f.status === "added") continue;
+    const minus = {}, plus = {};
+    for (const line of f.patch.split("\n")){
+      const m = line.match(/^([+-])\s*([A-Za-z_]\w*)\s*=\s*([^;]+);/);
+      if (!m) continue;
+      (m[1] === "-" ? minus : plus)[m[2]] = m[3].trim();
+    }
+    for (const k of new Set([...Object.keys(minus), ...Object.keys(plus)])){
+      if (minus[k] === plus[k]) continue;
+      const v = minus[k] ?? plus[k];
+      if (/[a-z_]\w*\s*[*/+(-]/i.test(v)) continue;   // skip derived formulas, keep real settings
+      out.push({file: f.filename, k, a: minus[k], b: plus[k]});
+    }
+  }
+  return out;
+}
+function cmpSlider(before, after){
+  const id = "c" + Math.random().toString(36).slice(2);
+  setTimeout(() => {
+    const box = document.getElementById(id); if (!box) return;
+    const top = box.querySelector(".after"), topImg = top.querySelector("img"), r = box.querySelector("input");
+    const fit = () => { topImg.style.height = box.clientHeight + "px"; topImg.style.width = box.clientWidth + "px"; };
+    box.querySelector(".base").addEventListener("load", fit); addEventListener("resize", fit); fit();
+    r.addEventListener("input", () => top.style.width = r.value + "%");
+  });
+  return `<div class="cmp" id="${id}">
+    <img class="base" src="${after}" alt="after">
+    <div class="after"><img src="${before}" alt="before"></div>
+    <span class="lbl" style="left:8px">before</span><span class="lbl" style="right:8px">after</span>
+    <input type="range" min="0" max="100" value="50" aria-label="compare before and after">
+  </div>`;
+}
+async function loadHistory(){
+  const tl = document.getElementById("tl");
+  try{
+    const res = await fetch(`${API}/commits?sha=${BRANCH}&per_page=30`);
+    if (!res.ok) throw new Error(res.status === 403 ? "GitHub API rate limit hit — try again in a bit." : `GitHub API error ${res.status}`);
+    const commits = await res.json();
+    const details = await Promise.all(commits.map(c => fetch(`${API}/commits/${c.sha}`).then(r => r.ok ? r.json() : null).catch(()=>null)));
+    tl.innerHTML = commits.map((c, i) => {
+      const d = details[i], files = d?.files ?? [];
+      const [title, ...rest] = c.commit.message.split("\n");
+      const body = rest.filter(l => !/^(Co-Authored-By|Claude-Session):/i.test(l)).join("\n").trim();
+      const date = new Date(c.commit.author.date);
+      const chg = paramChanges(files);
+      const parent = c.parents[0]?.sha;
+      const img = files.find(f => f.filename === "assembly.png");
+      let visual = "";
+      if (img && img.status === "modified" && parent) visual = cmpSlider(RAW(parent, "assembly.png"), RAW(c.sha, "assembly.png"));
+      else if (img) visual = `<div class="cmp"><img src="${RAW(c.sha, "assembly.png")}" alt="assembly at this commit"></div>`;
+      const shown = files.filter(f => !f.filename.endsWith(".stl"));
+      const stls = files.filter(f => f.filename.endsWith(".stl"));
+      return `<div class="ev ${i===0?"latest":""}"><div class="card">
+        <div class="meta"><span>${date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})} · ${date.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</span>
+          <a href="${c.html_url}"><code>${c.sha.slice(0,7)}</code></a>${i===0?'<span style="color:var(--amber)">● current</span>':""}</div>
+        <div class="title">${esc(title)}</div>
+        ${body ? `<p class="body">${esc(body)}</p>` : ""}
+        ${chg.length ? `<div class="chips">${chg.map(x => `<span class="chip" title="${esc(x.file)}">${esc(x.k)}: ${x.a!==undefined?`<span class="old">${esc(x.a)}</span> → `:""}<span class="new">${x.b!==undefined?esc(x.b):"removed"}</span></span>`).join("")}</div>` : ""}
+        ${files.length ? `<div class="chips">${shown.map(f => `<span class="chip file ${f.status==="added"?"add":""}">${f.status==="added"?"+ ":""}${esc(f.filename)}</span>`).join("")}${stls.length?`<span class="chip file">${stls.length} STL${stls.length>1?"s":""} re-exported</span>`:""}</div>` : ""}
+        ${visual}
+      </div></div>`;
+    }).join("");
+  }catch(e){
+    tl.innerHTML = `<div class="muted">${esc(e.message)} <a href="https://github.com/${OWNER}/${REPO}/commits/${BRANCH}">View commits on GitHub</a></div>`;
+  }
+}
+loadStats(); loadHistory();
+</script>
+</body>
+</html>

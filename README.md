@@ -2,6 +2,8 @@
 
 3D-printed V-gate rotor for 1/4" (6.35 mm) cube magnets, plus a frame with 3 adjustable stator posts, kick-coil bobbins and Hall sensor slots, so it can run as a pulse motor.
 
+**Build log:** https://keithevin722-cell.github.io/vgate/ — live change history, before/after renders and a 3D part viewer.
+
 ![assembly](assembly.png)
 
 ## Files
